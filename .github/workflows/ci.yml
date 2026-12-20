@@ -23,6 +23,7 @@ jobs:
       - name: Audit and install the cask
         run: |
           brew tap --custom-remote sofia-ctx/tap "$GITHUB_WORKSPACE"
+          brew trust --cask sofia-ctx/tap/sf
           brew audit --cask --online sofia-ctx/tap/sf
           brew install --cask sofia-ctx/tap/sf
           sf --version

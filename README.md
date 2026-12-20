@@ -4,6 +4,7 @@ Install the latest published `sf` release:
 
 ```sh
 brew tap sofia-ctx/tap
+brew trust --cask sofia-ctx/tap/sf
 brew install --cask sf
 ```
 
