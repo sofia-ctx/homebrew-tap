@@ -14,6 +14,7 @@ SHA-256 digest during installation.
 
 ## Verify the cask
 
+Install Python and Ruff as described in [cask verification](docs/verification.md).
 Run `make verify` to compare every platform checksum in the cask against the
 published release manifest and GitHub release asset digests. CI also audits
 the cask and installs the binary on a macOS runner.

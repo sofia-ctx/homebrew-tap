@@ -18,7 +18,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Install Ruff
+        run: |
+          python3 -m venv "$RUNNER_TEMP/verification"
+          "$RUNNER_TEMP/verification/bin/pip" install ruff==0.17.8
+          echo "$RUNNER_TEMP/verification/bin" >> "$GITHUB_PATH"
       - name: Verify all release checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: make verify
       - name: Audit and install the cask
         run: |

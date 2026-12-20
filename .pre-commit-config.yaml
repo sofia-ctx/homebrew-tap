@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: verify-script
+        name: Check cask verification script
+        entry: make check
+        language: system
+        pass_filenames: false
+        files: '^(scripts/|tests/|ruff\.toml$|Makefile$)'
